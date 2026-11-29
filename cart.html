@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — nuri. | Futura, Synthetic & Human Hair Blend Wigs Johannesburg</title>
+  <meta name="description" content="Your cart - Nuri Hair Johannesburg. Futura, Synthetic & Human Hair Blend wigs. Pay via Capitec Pay / EFT, confirm on WhatsApp.">
+  <meta name="keywords" content="Nuri Hair cart, buy futura wig Johannesburg, synthetic wigs South Africa, checkout wigs SA">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    h1.cart-title { font-size: 24px !important; line-height: 1.2 !important; letter-spacing: -0.03em !important; margin: 0 0 18px 0 !important; }
+    .checkout-input { width:100%; min-height:46px; padding:0 14px; border:1px solid var(--line); background:white; font-family:inherit; font-size:13px; margin-bottom:10px; }
+    textarea.checkout-input { min-height:80px; padding:12px 14px; resize:vertical; }
+    .checkout-label { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block; margin:14px 0 6px; }
+    .required-star { color:#c00; }
+    .optional-tag { text-transform:none; letter-spacing:0; color:#999; font-size:11px; }
+    .pay-option { display:flex; gap:10px; align-items:center; background:white; border:1px solid var(--line); padding:12px 14px; font-size:13px; margin-bottom:8px; cursor:pointer; }
+    .pay-option input { accent-color:#111; }
+    .summary-row { display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-bottom:1px solid var(--line); }
+    .summary-row.total { font-weight:700; font-size:16px; border-bottom:none; padding-top:14px; }
+    .cart-price { font-size:22px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; }
+    .cart-price .r-letter { font-size:24px; font-weight:700; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .gift-box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:6px; }
+    .gift-box.hidden { display:none; }
+    .qty-select { padding:6px 8px; font-family:inherit; font-size:13px; margin-top:6px; }
+    .stock-warning { font-size:12px; color:#c00; display:none; margin-top:4px; }
+    @media (max-width: 600px){ .two-col{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">launching soon • johannesburg</div>
+  <div class="page">
+    <header>
+      <a href="index.html" class="logo-wrap">
+        <img src="logo.png" alt="nuri." class="logo-img" onerror="this.style.display='none';document.getElementById('logo-fallback-cart').style.display='block'">
+        <span id="logo-fallback-cart" class="logo">nuri.</span>
+      </a>
+      <nav>
+        <a href="index.html#futura">futura</a>
+        <a href="index.html#synthetic">synthetic</a>
+        <a href="index.html#blends">blends</a>
+        <a href="index.html#shop">the drop</a>
+        <a href="index.html#why">why nuri</a>
+        <a href="index.html#how">how it works</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html">cart (1)</a>
+        <a href="index.html#shop">shop now →</a>
+      </div>
+    </header>
+
+    <form onsubmit="return false;">
+    <main class="cart-layout">
+      <div>
+        <h1 class="cart-title">your cart (1)</h1>
+        <!-- PRODUCT IN CART - STOCK = 3 for this wig, change it here -->
+        <div class="cart-item" data-price="999" data-stock="3">
+          <div class="placeholder">wig photo</div>
+          <div>
+            <h3>straight luxury 22"</h3>
+            <p>glueless • 180% density • 1B natural black • Futura</p>
+            <label style="font-size:12px; display:block; margin-top:10px;">Quantity:</label>
+            <select class="qty-select" id="cart-qty">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <p style="font-size:12px; margin-top:4px;">Only 3 left in stock</p>
+            <p class="stock-warning" id="stock-warning">Sorry, only 3 available in stock.</p>
+            <button type="button" class="remove">remove</button>
+          </div>
+          <span class="cart-price"><span class="r-letter">R</span><span id="item-total">999</span></span>
+        </div>
+
+        <div style="margin-top:36px;">
+          <h2 style="font-size:24px;">delivery details</h2>
+
+          <label class="checkout-label">your name <span class="required-star">*</span></label>
+          <input class="checkout-input" type="text" placeholder="e.g. [Your Full Name]" required>
+
+          <label class="checkout-label">whatsapp number <span class="required-star">*</span></label>
+          <input class="checkout-input" type="tel" placeholder="e.g. 071 234 5678" required>
+
+          <label class="checkout-label">email address <span class="required-star">*</span></label>
+          <input class="checkout-input" type="email" placeholder="e.g. [Your Email]" required>
+
+          <label class="checkout-label">delivery area <span class="required-star">*</span></label>
+          <select class="checkout-input" required>
+            <option value="">Select delivery area</option>
+            <option>Johannesburg — Delivery fee confirmed on WhatsApp</option>
+            <option>Sandton / Rosebank — Delivery fee confirmed on WhatsApp</option>
+            <option>Soweto — Delivery fee confirmed on WhatsApp</option>
+            <option>Outside JHB — Courier R120 (we'll confirm)</option>
+          </select>
+
+          <label class="checkout-label">street address <span class="required-star">*</span></label>
+          <input class="checkout-input" type="text" placeholder="e.g. [Street Address, Apartment Number]" required>
+
+          <div class="two-col">
+            <div>
+              <label class="checkout-label">suburb <span class="required-star">*</span></label>
+              <input class="checkout-input" type="text" placeholder="e.g. Rosebank" required>
+            </div>
+            <div>
+              <label class="checkout-label">city / town <span class="required-star">*</span></label>
+              <input class="checkout-input" type="text" placeholder="e.g. Johannesburg" required>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label class="checkout-label">province <span class="required-star">*</span></label>
+              <select class="checkout-input" required>
+                <option value="">Select province</option>
+                <option>Gauteng</option>
+                <option>Western Cape</option>
+                <option>KwaZulu-Natal</option>
+                <option>Eastern Cape</option>
+                <option>Free State</option>
+                <option>Limpopo</option>
+                <option>Mpumalanga</option>
+                <option>North West</option>
+                <option>Northern Cape</option>
+              </select>
+            </div>
+            <div>
+              <label class="checkout-label">postal code <span class="required-star">*</span></label>
+              <input class="checkout-input" type="text" placeholder="e.g. 2196" required>
+            </div>
+          </div>
+
+          <label class="checkout-label">delivery notes <span class="optional-tag">(optional)</span></label>
+          <input class="checkout-input" type="text" placeholder="e.g. Gate code, building name, leave with security">
+
+          <label class="pay-option" style="margin-top:14px;">
+            <input type="checkbox" id="gift-check" onchange="document.getElementById('gift-box').classList.toggle('hidden', !this.checked)">
+            Buying for someone else / This is a gift?
+          </label>
+
+          <div id="gift-box" class="gift-box hidden">
+            <label class="checkout-label">recipient's name <span class="optional-tag">(optional)</span></label>
+            <input class="checkout-input" type="text" placeholder="e.g. [Recipient Name]">
+            <label class="checkout-label">special note for them <span class="optional-tag">(optional)</span></label>
+            <textarea class="checkout-input" placeholder="e.g. [Your gift message here]"></textarea>
+            <p style="font-size:11px; margin:0;">We can include this note in the package if you want.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="checkout-panel">
+        <h2>checkout</h2>
+        <p style="font-size:12px;">Pay after we confirm on WhatsApp. No payment on this site yet.</p>
+        <label class="checkout-label">payment method <span class="required-star">*</span></label>
+        <label class="pay-option"><input type="radio" name="pay" checked> Capitec Pay / EFT</label>
+        <label class="pay-option"><input type="radio" name="pay"> Cash on Delivery (JHB only)</label>
+        <label class="pay-option"><input type="radio" name="pay"> PayJustNow / Payflex — pay in 3</label>
+        <div style="margin-top:18px;">
+          <div class="summary-row"><span id="summary-line">straight luxury 22" x 1</span><span><strong>R<span id="summary-total">999</span></strong></span></div>
+          <div class="summary-row"><span>delivery — JHB</span><span>To be confirmed</span></div>
+          <div class="summary-row total"><span>total</span><span>R<span id="grand-total">999</span> + delivery</span></div>
+        </div>
+        <button type="submit" class="button" style="width:100%; margin-top:12px;">confirm order on whatsapp</button>
+        <a href="index.html#shop" class="button secondary" style="width:100%; margin-top:8px;">continue shopping</a>
+        <p class="note">Fields with <span style="color:#c00;">*</span> are required. Delivery notes + gift note are optional. By ordering you agree: No refunds on worn wigs. We will message you on WhatsApp within 1 hour to confirm stock + delivery time.</p>
+      </div>
+    </main>
+    </form>
+
+    <footer>
+      <span>nuri. © 2026 • johannesburg</span>
+      <span><a href="index.html">← back to shop</a></span>
+    </footer>
+  </div>
+  <div class="mobile-sticky"><a href="https://wa.me/27672140968" class="button">confirm on whatsapp — R<span id="sticky-total">999</span></a></div>
+
+<script>
+  // Quantity + Stock + Total logic
+  const qtySelect = document.getElementById('cart-qty');
+  const stock = 3; // CHANGE THIS = your real stock for this wig
+  const price = 999;
+
+  qtySelect.addEventListener('change', function() {
+    const qty = parseInt(this.value);
+    if (qty > stock) {
+      document.getElementById('stock-warning').style.display = 'block';
+      this.value = stock;
+      return;
+    }
+    document.getElementById('stock-warning').style.display = 'none';
+    const total = price * qty;
+    document.getElementById('item-total').textContent = total;
+    document.getElementById('summary-line').textContent = 'straight luxury 22" x ' + qty;
+    document.getElementById('summary-total').textContent = total;
+    document.getElementById('grand-total').textContent = total;
+    document.getElementById('sticky-total').textContent = total;
+  });
+
+  document.querySelector('.remove').addEventListener('click', function() {
+    document.querySelector('.cart-item').remove();
+    document.querySelector('.cart-title').textContent = 'your cart (0)';
+    let empty = document.createElement('p');
+    empty.textContent = 'Your cart is empty — go slay the drop first.';
+    empty.style.cssText = 'padding:20px; background:#fff; border:1px solid #ded7cf; border-radius:14px; font-size:14px;';
+    document.querySelector('main').prepend(empty);
+    document.querySelector('.checkout-panel').style.display = 'none';
+    document.querySelector('.mobile-sticky').style.display = 'none';
+  });
+</script>
+</body>
+</html>
