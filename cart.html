@@ -27,7 +27,6 @@
     .qty-select { padding:6px 8px; font-family:inherit; font-size:13px; margin-top:6px; }
     .stock-warning { font-size:12px; color:#c00; display:none; margin-top:4px; }
     @media (max-width: 600px){ .two-col{ grid-template-columns:1fr; } }
-    /* --- EMERIS STYLE MENU --- */
     .menu-btn{font-size:26px;background:none;border:none;cursor:pointer;line-height:1;padding:6px 10px}
     .mega-menu{position:fixed;inset:0;background:#fff;z-index:9999;display:none;flex-direction:column;padding:18px 20px 22px;overflow-y:auto}
     .mega-menu.open{display:flex}
@@ -73,7 +72,10 @@
       </div>
     </header>
 
-    <form onsubmit="return false;">
+    <form action="https://formspree.io/f/xkjrlvdj" method="POST">
+    <input type="hidden" name="_subject" value="New Nuri Order - Straight Luxury 22 R999">
+    <input type="hidden" name="wig" value="Straight Luxury 22 - R999">
+    <input type="hidden" name="product" value="Straight Luxury 22 - R999 - Glueless 180% Density 1B">
     <main class="cart-layout">
       <div>
         <h1 class="cart-title">your cart (1)</h1>
@@ -83,7 +85,7 @@
             <h3>straight luxury 22"</h3>
             <p>glueless • 180% density • 1B natural black • Futura</p>
             <label style="font-size:12px; display:block; margin-top:10px;">Quantity:</label>
-            <select class="qty-select" id="cart-qty">
+            <select class="qty-select" id="cart-qty" name="quantity">
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -98,35 +100,36 @@
         <div style="margin-top:36px;">
           <h2 style="font-size:24px;">delivery details</h2>
           <label class="checkout-label">your name <span class="required-star">*</span></label>
-          <input class="checkout-input" type="text" placeholder="e.g. [Your Full Name]" required>
+          <input class="checkout-input" type="text" name="name" placeholder="e.g. [Your Full Name]" required>
           <label class="checkout-label">whatsapp number <span class="required-star">*</span></label>
-          <input class="checkout-input" type="tel" placeholder="e.g. 071 234 5678" required>
+          <input class="checkout-input" type="tel" name="phone" placeholder="e.g. 071 234 5678" required>
           <label class="checkout-label">email address <span class="required-star">*</span></label>
-          <input class="checkout-input" type="email" placeholder="e.g. [Your Email]" required>
+          <input class="checkout-input" type="email" name="email" placeholder="e.g. [Your Email]" required>
           <label class="checkout-label">delivery area <span class="required-star">*</span></label>
-          <select class="checkout-input" required>
+          <select class="checkout-input" name="delivery_area" required>
             <option value="">Select delivery area</option>
-            <option>Johannesburg — Delivery fee confirmed on WhatsApp</option>
-            <option>Sandton / Rosebank — Delivery fee confirmed on WhatsApp</option>
-            <option>Soweto — Delivery fee confirmed on WhatsApp</option>
-            <option>Outside JHB — Courier R120 (we'll confirm)</option>
+            <option>Johannesburg — Same-day / Next-day</option>
+            <option>Gauteng — 1-2 working days</option>
+            <option>Western Cape — 2-3 working days</option>
+            <option>KwaZulu-Natal — 2-3 working days</option>
+            <option>Rest of South Africa — 2-4 working days</option>
           </select>
           <label class="checkout-label">street address <span class="required-star">*</span></label>
-          <input class="checkout-input" type="text" placeholder="e.g. [Street Address, Apartment Number]" required>
+          <input class="checkout-input" type="text" name="street_address" placeholder="e.g. [Street Address, Apartment Number]" required>
           <div class="two-col">
             <div>
               <label class="checkout-label">suburb <span class="required-star">*</span></label>
-              <input class="checkout-input" type="text" placeholder="e.g. Rosebank" required>
+              <input class="checkout-input" type="text" name="suburb" placeholder="e.g. Rosebank" required>
             </div>
             <div>
               <label class="checkout-label">city / town <span class="required-star">*</span></label>
-              <input class="checkout-input" type="text" placeholder="e.g. Johannesburg" required>
+              <input class="checkout-input" type="text" name="city" placeholder="e.g. Johannesburg" required>
             </div>
           </div>
           <div class="two-col">
             <div>
               <label class="checkout-label">province <span class="required-star">*</span></label>
-              <select class="checkout-input" required>
+              <select class="checkout-input" name="province" required>
                 <option value="">Select province</option>
                 <option>Gauteng</option>
                 <option>Western Cape</option>
@@ -141,20 +144,20 @@
             </div>
             <div>
               <label class="checkout-label">postal code <span class="required-star">*</span></label>
-              <input class="checkout-input" type="text" placeholder="e.g. 2196" required>
+              <input class="checkout-input" type="text" name="postal_code" placeholder="e.g. 2196" required>
             </div>
           </div>
           <label class="checkout-label">delivery notes <span class="optional-tag">(optional)</span></label>
-          <input class="checkout-input" type="text" placeholder="e.g. Gate code, building name, leave with security">
+          <input class="checkout-input" type="text" name="delivery_notes" placeholder="e.g. Gate code, building name, leave with security">
           <label class="pay-option" style="margin-top:14px;">
-            <input type="checkbox" id="gift-check" onchange="document.getElementById('gift-box').classList.toggle('hidden', !this.checked)">
+            <input type="checkbox" id="gift-check" name="is_gift" value="Yes - gift" onchange="document.getElementById('gift-box').classList.toggle('hidden', !this.checked)">
             Buying for someone else / This is a gift?
           </label>
           <div id="gift-box" class="gift-box hidden">
             <label class="checkout-label">recipient's name <span class="optional-tag">(optional)</span></label>
-            <input class="checkout-input" type="text" placeholder="e.g. [Recipient Name]">
+            <input class="checkout-input" type="text" name="recipient_name" placeholder="e.g. [Recipient Name]">
             <label class="checkout-label">special note for them <span class="optional-tag">(optional)</span></label>
-            <textarea class="checkout-input" placeholder="e.g. [Your gift message here]"></textarea>
+            <textarea class="checkout-input" name="gift_note" placeholder="e.g. [Your gift message here]"></textarea>
             <p style="font-size:11px; margin:0;">We can include this note in the package if you want.</p>
           </div>
         </div>
@@ -163,15 +166,15 @@
         <h2>checkout</h2>
         <p style="font-size:12px;">Pay after we confirm on WhatsApp. No payment on this site yet.</p>
         <label class="checkout-label">payment method <span class="required-star">*</span></label>
-        <label class="pay-option"><input type="radio" name="pay" checked> Capitec Pay / EFT</label>
-        <label class="pay-option"><input type="radio" name="pay"> Cash on Delivery (JHB only)</label>
-        <label class="pay-option"><input type="radio" name="pay"> PayJustNow / Payflex — pay in 3</label>
+        <label class="pay-option"><input type="radio" name="payment_method" value="Capitec Pay / EFT" checked> Capitec Pay / EFT</label>
+        <label class="pay-option"><input type="radio" name="payment_method" value="Cash on Delivery - Nationwide"> Cash on Delivery - Nationwide (pay courier on delivery)</label>
+        <label class="pay-option"><input type="radio" name="payment_method" value="PayJustNow / Payflex - pay in 3"> PayJustNow / Payflex — pay in 3</label>
         <div style="margin-top:18px;">
           <div class="summary-row"><span id="summary-line">straight luxury 22" x 1</span><span><strong>R<span id="summary-total">999</span></strong></span></div>
-          <div class="summary-row"><span>delivery — JHB</span><span>To be confirmed</span></div>
+          <div class="summary-row"><span>delivery — Nationwide</span><span>To be confirmed on WhatsApp</span></div>
           <div class="summary-row total"><span>total</span><span>R<span id="grand-total">999</span> + delivery</span></div>
         </div>
-        <button type="submit" class="button" style="width:100%; margin-top:12px;">confirm order on whatsapp</button>
+        <button type="submit" class="button" style="width:100%; margin-top:12px;">confirm order - send email</button>
         <a href="index.html#shop" class="button secondary" style="width:100%; margin-top:8px;">continue shopping</a>
         <p class="note">Fields with <span style="color:#c00;">*</span> are required. Delivery notes + gift note are optional. By ordering you agree: No refunds on worn wigs. We will message you on WhatsApp within 1 hour to confirm stock + delivery time.</p>
       </div>
@@ -184,7 +187,6 @@
   </div>
   <div class="mobile-sticky"><a href="https://wa.me/27672140968" class="button">confirm on whatsapp — R<span id="sticky-total">999</span></a></div>
 
-  <!-- EMERIS MENU -->
   <div class="mega-menu" id="megaMenu">
     <div class="mega-top">
       <span class="mega-logo">nuri.</span>
