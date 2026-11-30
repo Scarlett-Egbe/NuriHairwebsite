@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- SEO FOR NURI HAIR -->
   <title>nuri. — Futura, Synthetic & Human Hair Blend Wigs in Johannesburg | Nuri Hair</title>
   <meta name="description" content="Nuri Hair Johannesburg - Premium Futura wigs, affordable synthetic wigs & human hair blend wigs. Glueless, ready to wear. Same-day delivery in JHB, courier nationwide.">
   <meta name="keywords" content="futura wigs Johannesburg, synthetic wigs South Africa, human hair blend wigs SA, affordable wigs SA, glueless wigs Johannesburg, Nuri Hair, wigs Johannesburg, heat resistant futura wig">
@@ -16,7 +15,7 @@
 <body>
 
   <div class="announcement">launching soon • johannesburg</div>
-   <div class="page">
+  <div class="page">
     <header>
       <a href="index.html" class="logo-wrap">
         <img src="images/logo.png" alt="nuri." class="logo-img" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'">
@@ -37,7 +36,6 @@
       </div>
     </header>
 
-    <!-- HERO -->
     <section class="hero">
       <div>
         <p class="eyebrow">luxury hair • johannesburg</p>
@@ -48,19 +46,20 @@
           <a href="#how" class="button secondary">how it works</a>
         </div>
       </div>
-      <div class="placeholder">hero image<br>your wig photo here</div>
+      <div class="hero-img-wrap">
+        <img src="images/heroo.png" alt="Nuri Hair Burgundy Body Wave Wig - Futura 13x6" class="hero-img">
+        <span class="hero-badge">Burgundy Body Wave • 13x6 • R999</span>
+      </div>
     </section>
 
-    <!-- WIG GALLERY / FUTURA -->
     <section class="section" id="futura">
       <div class="section-head">
         <h2>futura</h2>
         <p>Heat-resistant premium fibre. Looks like human hair, easy to maintain. Can be styled with heat up to 180°C.</p>
       </div>
       <div class="product-grid">
-        <!-- TO CHANGE STOCK: just change data-stock number -->
         <a href="product.html" class="product-card" data-stock="5">
-          <div class="placeholder">futura body wave</div>
+          <div class="product-img"><img src="images/heroo.png" alt="Body Wave 26 inch"></div>
           <div class="product-meta">
             <div><h3>body wave 26"</h3><p>glueless • 180% density • futura</p><p class="stock">Only 5 left in stock</p></div>
             <span class="launch">R999</span>
@@ -83,7 +82,6 @@
       </div>
     </section>
 
-    <!-- SYNTHETIC -->
     <section class="section" id="synthetic">
       <div class="section-head">
         <h2>synthetic</h2>
@@ -114,7 +112,6 @@
       </div>
     </section>
 
-    <!-- HUMAN HAIR BLENDS -->
     <section class="section" id="blends">
       <div class="section-head">
         <h2>human hair blends</h2>
@@ -145,7 +142,6 @@
       </div>
     </section>
 
-    <!-- THE DROP -->
     <section class="section" id="shop">
       <div class="section-head">
         <h2>the drop</h2>
@@ -160,7 +156,7 @@
           </div>
         </a>
         <a href="product.html" class="product-card" data-stock="5">
-          <div class="placeholder">wig 2 photo</div>
+          <div class="product-img"><img src="images/heroo.png" alt="Body Wave 24 inch"></div>
           <div class="product-meta">
             <div><h3>body wave 24"</h3><p>glueless • 180% density • futura</p><p class="stock">5 in stock</p></div>
             <span class="launch">R999</span>
@@ -176,33 +172,20 @@
       </div>
     </section>
 
-    <!-- REVIEWS - PLACEHOLDER ONLY -->
     <section class="section" id="reviews">
       <div class="section-head">
         <h2>reviews</h2>
-        <p>Real reviews from real Nuri girls. Placeholder - replace with your real customers.</p>
+        <p>No reviews yet - be the first to review.</p>
       </div>
       <div class="features">
-        <div class="feature-card">
-          <p>⭐⭐⭐⭐⭐</p>
-          <p>"[Review text goes here - love my wig, so soft!]"</p>
-          <p><strong>[Customer Name]</strong> - Johannesburg</p>
-        </div>
-        <div class="feature-card">
-          <p>⭐⭐⭐⭐⭐</p>
-          <p>"[Review text goes here - fast delivery, good quality]"</p>
-          <p><strong>[Customer Name]</strong> - Pretoria</p>
-        </div>
-        <div class="feature-card">
-          <p>⭐⭐⭐⭐⭐</p>
-          <p>"[Review text goes here - will definitely order again]"</p>
-          <p><strong>[Customer Name]</strong> - Soweto</p>
+        <div class="feature-card" style="text-align:center;">
+          <p style="font-size:24px;">⭐⭐⭐⭐⭐</p>
+          <p>Be the first to share your Nuri Hair experience!</p>
+          <p style="font-size:13px; margin-top:10px;"><a href="#shop" class="button secondary">Shop the drop</a></p>
         </div>
       </div>
-      <p style="text-align:center; margin-top:16px;"><a href="#shop" class="button secondary">Leave a review</a></p>
     </section>
 
-    <!-- SHIPPING & RETURNS - LIKE YOUR SCREENSHOT -->
     <section class="section" id="policies">
       <div class="section-head"><h2>good to know</h2></div>
       <div class="features">
@@ -221,7 +204,6 @@
       </div>
     </section>
 
-    <!-- WHY -->
     <section class="section" id="why">
       <div class="section-head"><h2>why nuri?</h2></div>
       <div class="features">
@@ -240,7 +222,6 @@
       </div>
     </section>
 
-    <!-- HOW -->
     <section class="section" id="how">
       <div class="section-head"><h2>how it works</h2></div>
       <div class="steps">
@@ -273,7 +254,6 @@
   </div>
 
   <script>
-    // Simple stock display: if stock is 0, grey out card
     document.querySelectorAll('.product-card').forEach(card => {
       const stock = parseInt(card.getAttribute('data-stock') || '0');
       if (stock === 0) {
