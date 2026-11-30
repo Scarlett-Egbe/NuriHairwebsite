@@ -27,6 +27,27 @@
     .qty-select { padding:6px 8px; font-family:inherit; font-size:13px; margin-top:6px; }
     .stock-warning { font-size:12px; color:#c00; display:none; margin-top:4px; }
     @media (max-width: 600px){ .two-col{ grid-template-columns:1fr; } }
+    /* --- EMERIS STYLE MENU --- */
+    .menu-btn{font-size:26px;background:none;border:none;cursor:pointer;line-height:1;padding:6px 10px}
+    .mega-menu{position:fixed;inset:0;background:#fff;z-index:9999;display:none;flex-direction:column;padding:18px 20px 22px;overflow-y:auto}
+    .mega-menu.open{display:flex}
+    .mega-top{display:flex;justify-content:space-between;align-items:center}
+    .mega-logo{font-weight:700;font-size:22px;text-transform:lowercase}
+    .mega-close{font-size:30px;background:none;border:none;cursor:pointer}
+    .mega-search{margin:22px 0 8px;display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:999px;padding:12px 16px}
+    .mega-search input{border:none;outline:none;width:100%;font-size:16px;font-family:inherit}
+    .mega-links{list-style:none;padding:0;margin:14px 0}
+    .mega-links li{border-bottom:1px solid #eee}
+    .mega-links a{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;text-decoration:none;color:#111;font-size:20px;font-weight:500;text-transform:capitalize}
+    .mega-links a span{color:#111;font-size:22px}
+    .mega-links small{display:block;font-size:13px;color:#888;font-weight:400;text-transform:none}
+    .mega-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:20px}
+    .mega-btn-row{display:flex;gap:12px}
+    .mega-btn{flex:1;text-align:center;padding:14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+    .mega-btn.dark{background:#111;color:#fff}
+    .mega-btn.light{background:#fff;color:#111;border:1.5px solid #111}
+    .mega-foot{text-align:center;font-size:13px;color:#888}
+    @media(max-width:900px){ header nav{display:none} }
   </style>
 </head>
 <body>
@@ -48,6 +69,7 @@
       <div class="nav-actions">
         <a href="cart.html">cart (1)</a>
         <a href="index.html#shop">shop now →</a>
+        <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
       </div>
     </header>
 
@@ -55,7 +77,6 @@
     <main class="cart-layout">
       <div>
         <h1 class="cart-title">your cart (1)</h1>
-        <!-- PRODUCT IN CART - STOCK = 3 for this wig, change it here -->
         <div class="cart-item" data-price="999" data-stock="3">
           <div class="placeholder">wig photo</div>
           <div>
@@ -76,16 +97,12 @@
 
         <div style="margin-top:36px;">
           <h2 style="font-size:24px;">delivery details</h2>
-
           <label class="checkout-label">your name <span class="required-star">*</span></label>
           <input class="checkout-input" type="text" placeholder="e.g. [Your Full Name]" required>
-
           <label class="checkout-label">whatsapp number <span class="required-star">*</span></label>
           <input class="checkout-input" type="tel" placeholder="e.g. 071 234 5678" required>
-
           <label class="checkout-label">email address <span class="required-star">*</span></label>
           <input class="checkout-input" type="email" placeholder="e.g. [Your Email]" required>
-
           <label class="checkout-label">delivery area <span class="required-star">*</span></label>
           <select class="checkout-input" required>
             <option value="">Select delivery area</option>
@@ -94,10 +111,8 @@
             <option>Soweto — Delivery fee confirmed on WhatsApp</option>
             <option>Outside JHB — Courier R120 (we'll confirm)</option>
           </select>
-
           <label class="checkout-label">street address <span class="required-star">*</span></label>
           <input class="checkout-input" type="text" placeholder="e.g. [Street Address, Apartment Number]" required>
-
           <div class="two-col">
             <div>
               <label class="checkout-label">suburb <span class="required-star">*</span></label>
@@ -108,7 +123,6 @@
               <input class="checkout-input" type="text" placeholder="e.g. Johannesburg" required>
             </div>
           </div>
-
           <div class="two-col">
             <div>
               <label class="checkout-label">province <span class="required-star">*</span></label>
@@ -130,15 +144,12 @@
               <input class="checkout-input" type="text" placeholder="e.g. 2196" required>
             </div>
           </div>
-
           <label class="checkout-label">delivery notes <span class="optional-tag">(optional)</span></label>
           <input class="checkout-input" type="text" placeholder="e.g. Gate code, building name, leave with security">
-
           <label class="pay-option" style="margin-top:14px;">
             <input type="checkbox" id="gift-check" onchange="document.getElementById('gift-box').classList.toggle('hidden', !this.checked)">
             Buying for someone else / This is a gift?
           </label>
-
           <div id="gift-box" class="gift-box hidden">
             <label class="checkout-label">recipient's name <span class="optional-tag">(optional)</span></label>
             <input class="checkout-input" type="text" placeholder="e.g. [Recipient Name]">
@@ -146,10 +157,8 @@
             <textarea class="checkout-input" placeholder="e.g. [Your gift message here]"></textarea>
             <p style="font-size:11px; margin:0;">We can include this note in the package if you want.</p>
           </div>
-
         </div>
       </div>
-
       <div class="checkout-panel">
         <h2>checkout</h2>
         <p style="font-size:12px;">Pay after we confirm on WhatsApp. No payment on this site yet.</p>
@@ -168,7 +177,6 @@
       </div>
     </main>
     </form>
-
     <footer>
       <span>nuri. © 2026 • johannesburg</span>
       <span><a href="index.html">← back to shop</a></span>
@@ -176,12 +184,39 @@
   </div>
   <div class="mobile-sticky"><a href="https://wa.me/27672140968" class="button">confirm on whatsapp — R<span id="sticky-total">999</span></a></div>
 
-<script>
-  // Quantity + Stock + Total logic
-  const qtySelect = document.getElementById('cart-qty');
-  const stock = 3; // CHANGE THIS = your real stock for this wig
-  const price = 999;
+  <!-- EMERIS MENU -->
+  <div class="mega-menu" id="megaMenu">
+    <div class="mega-top">
+      <span class="mega-logo">nuri.</span>
+      <button class="mega-close" onclick="closeMenu()">×</button>
+    </div>
+    <div class="mega-search"><span>🔍</span><input type="text" placeholder="Search wigs..." onkeydown="if(event.key==='Enter'){closeMenu();window.location.href='index.html#shop'}"></div>
+    <ul class="mega-links">
+      <li><a href="index.html" onclick="closeMenu()">Home <span>›</span></a></li>
+      <li><a href="index.html#futura" onclick="closeMenu()">Futura <small>Heat-resistant premium fibre</small> <span>›</span></a></li>
+      <li><a href="index.html#synthetic" onclick="closeMenu()">Synthetic <small>Everyday slay, on a budget</small> <span>›</span></a></li>
+      <li><a href="index.html#blends" onclick="closeMenu()">Human Hair Blends <small>Soft, longer wear</small> <span>›</span></a></li>
+      <li><a href="index.html#shop" onclick="closeMenu()">The Drop <small>Limited styles</small> <span>›</span></a></li>
+      <li><a href="index.html#reviews" onclick="closeMenu()">Reviews <span>›</span></a></li>
+      <li><a href="index.html#why" onclick="closeMenu()">Why Nuri? <span>›</span></a></li>
+      <li><a href="index.html#how" onclick="closeMenu()">How It Works <span>›</span></a></li>
+      <li><a href="cart.html" onclick="closeMenu()">Cart <span>›</span></a></li>
+    </ul>
+    <div class="mega-bottom">
+      <div class="mega-btn-row">
+        <a href="index.html#shop" class="mega-btn dark" onclick="closeMenu()">Shop Now</a>
+        <a href="index.html#shop" class="mega-btn light" onclick="closeMenu()">Join Waitlist</a>
+      </div>
+      <p class="mega-foot">instagram: @nuri.hair • johannesburg</p>
+    </div>
+  </div>
 
+<script>
+  function openMenu(){document.getElementById('megaMenu').classList.add('open')}
+  function closeMenu(){document.getElementById('megaMenu').classList.remove('open')}
+  const qtySelect = document.getElementById('cart-qty');
+  const stock = 3;
+  const price = 999;
   qtySelect.addEventListener('change', function() {
     const qty = parseInt(this.value);
     if (qty > stock) {
@@ -197,7 +232,6 @@
     document.getElementById('grand-total').textContent = total;
     document.getElementById('sticky-total').textContent = total;
   });
-
   document.querySelector('.remove').addEventListener('click', function() {
     document.querySelector('.cart-item').remove();
     document.querySelector('.cart-title').textContent = 'your cart (0)';

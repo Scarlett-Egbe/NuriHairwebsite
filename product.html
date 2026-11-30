@@ -8,6 +8,29 @@
   <meta name="keywords" content="futura wig Johannesburg, straight futura wig 22 inch, glueless wig South Africa, affordable wigs SA, Nuri Hair">
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- EMERIS STYLE MENU --- */
+    .menu-btn{font-size:26px;background:none;border:none;cursor:pointer;line-height:1;padding:6px 10px}
+    .mega-menu{position:fixed;inset:0;background:#fff;z-index:9999;display:none;flex-direction:column;padding:18px 20px 22px;overflow-y:auto}
+    .mega-menu.open{display:flex}
+    .mega-top{display:flex;justify-content:space-between;align-items:center}
+    .mega-logo{font-weight:700;font-size:22px;text-transform:lowercase}
+    .mega-close{font-size:30px;background:none;border:none;cursor:pointer}
+    .mega-search{margin:22px 0 8px;display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:999px;padding:12px 16px}
+    .mega-search input{border:none;outline:none;width:100%;font-size:16px;font-family:inherit}
+    .mega-links{list-style:none;padding:0;margin:14px 0}
+    .mega-links li{border-bottom:1px solid #eee}
+    .mega-links a{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;text-decoration:none;color:#111;font-size:20px;font-weight:500;text-transform:capitalize}
+    .mega-links a span{color:#111;font-size:22px}
+    .mega-links small{display:block;font-size:13px;color:#888;font-weight:400;text-transform:none}
+    .mega-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:20px}
+    .mega-btn-row{display:flex;gap:12px}
+    .mega-btn{flex:1;text-align:center;padding:14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+    .mega-btn.dark{background:#111;color:#fff}
+    .mega-btn.light{background:#fff;color:#111;border:1.5px solid #111}
+    .mega-foot{text-align:center;font-size:13px;color:#888}
+    @media(max-width:900px){ header nav{display:none} }
+  </style>
 </head>
 <body>
 
@@ -24,6 +47,7 @@
       <div class="nav-actions">
         <a href="cart.html">cart (0)</a>
         <a href="index.html#shop">shop now →</a>
+        <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
       </div>
     </header>
 
@@ -65,11 +89,10 @@
 
         <div class="button-row">
           <a href="cart.html" class="button">add to cart — R999</a>
-          <a href="https://wa.me/27XXXXXXXXX?text=Hi%20Nuri!%20I%20want%20the%20Straight%2022%20for%20R999" class="button secondary">order on whatsapp</a>
+          <a href="https://wa.me/27672140968?text=Hi%20Nuri!%20I%20want%20the%20Straight%2022%20for%20R999" class="button secondary">order on whatsapp</a>
         </div>
         <p class="note">Pay via EFT / Capitec Pay. We confirm on WhatsApp before delivery. No refunds on worn wigs.</p>
 
-        <!-- REVIEWS - OPTION B -->
         <h3 style="margin-top:24px;">Reviews</h3>
         <p>No reviews yet - be the first to review this wig.</p>
         <p style="font-size:13px; margin-top:8px;"><a href="#">Leave a review →</a></p>
@@ -93,7 +116,36 @@
     <a href="cart.html" class="button">add to cart — R999</a>
   </div>
 
+  <!-- EMERIS MENU -->
+  <div class="mega-menu" id="megaMenu">
+    <div class="mega-top">
+      <span class="mega-logo">nuri.</span>
+      <button class="mega-close" onclick="closeMenu()">×</button>
+    </div>
+    <div class="mega-search"><span>🔍</span><input type="text" placeholder="Search wigs..." onkeydown="if(event.key==='Enter'){closeMenu();window.location.href='index.html#shop'}"></div>
+    <ul class="mega-links">
+      <li><a href="index.html" onclick="closeMenu()">Home <span>›</span></a></li>
+      <li><a href="index.html#futura" onclick="closeMenu()">Futura <small>Heat-resistant premium fibre</small> <span>›</span></a></li>
+      <li><a href="index.html#synthetic" onclick="closeMenu()">Synthetic <small>Everyday slay, on a budget</small> <span>›</span></a></li>
+      <li><a href="index.html#blends" onclick="closeMenu()">Human Hair Blends <small>Soft, longer wear</small> <span>›</span></a></li>
+      <li><a href="index.html#shop" onclick="closeMenu()">The Drop <small>Limited styles</small> <span>›</span></a></li>
+      <li><a href="index.html#reviews" onclick="closeMenu()">Reviews <span>›</span></a></li>
+      <li><a href="index.html#why" onclick="closeMenu()">Why Nuri? <span>›</span></a></li>
+      <li><a href="index.html#how" onclick="closeMenu()">How It Works <span>›</span></a></li>
+      <li><a href="cart.html" onclick="closeMenu()">Cart <span>›</span></a></li>
+    </ul>
+    <div class="mega-bottom">
+      <div class="mega-btn-row">
+        <a href="index.html#shop" class="mega-btn dark" onclick="closeMenu()">Shop Now</a>
+        <a href="index.html#shop" class="mega-btn light" onclick="closeMenu()">Join Waitlist</a>
+      </div>
+      <p class="mega-foot">instagram: @nuri.hair • johannesburg</p>
+    </div>
+  </div>
+
   <script>
+    function openMenu(){document.getElementById('megaMenu').classList.add('open')}
+    function closeMenu(){document.getElementById('megaMenu').classList.remove('open')}
     const stock = 3;
     const label = document.getElementById('stock-label');
     if (stock === 0) {
