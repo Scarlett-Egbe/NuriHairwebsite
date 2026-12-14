@@ -7,30 +7,7 @@
   <meta name="description" content="Straight Luxury 22 inch Futura wig - glueless, 180% density, heat resistant up to 180°C. Ready to wear. Same-day delivery in Johannesburg. Nuri Hair.">
   <meta name="keywords" content="futura wig Johannesburg, straight futura wig 22 inch, glueless wig South Africa, affordable wigs SA, Nuri Hair">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    /* --- EMERIS STYLE MENU --- */
-    .menu-btn{font-size:26px;background:none;border:none;cursor:pointer;line-height:1;padding:6px 10px}
-    .mega-menu{position:fixed;inset:0;background:#fff;z-index:9999;display:none;flex-direction:column;padding:18px 20px 22px;overflow-y:auto}
-    .mega-menu.open{display:flex}
-    .mega-top{display:flex;justify-content:space-between;align-items:center}
-    .mega-logo{font-weight:700;font-size:22px;text-transform:lowercase}
-    .mega-close{font-size:30px;background:none;border:none;cursor:pointer}
-    .mega-search{margin:22px 0 8px;display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:999px;padding:12px 16px}
-    .mega-search input{border:none;outline:none;width:100%;font-size:16px;font-family:inherit}
-    .mega-links{list-style:none;padding:0;margin:14px 0}
-    .mega-links li{border-bottom:1px solid #eee}
-    .mega-links a{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;text-decoration:none;color:#111;font-size:20px;font-weight:500;text-transform:capitalize}
-    .mega-links a span{color:#111;font-size:22px}
-    .mega-links small{display:block;font-size:13px;color:#888;font-weight:400;text-transform:none}
-    .mega-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:20px}
-    .mega-btn-row{display:flex;gap:12px}
-    .mega-btn{flex:1;text-align:center;padding:14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
-    .mega-btn.dark{background:#111;color:#fff}
-    .mega-btn.light{background:#fff;color:#111;border:1.5px solid #111}
-    .mega-foot{text-align:center;font-size:13px;color:#888}
-    @media(max-width:900px){ header nav{display:none} }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -38,15 +15,18 @@
 
   <div class="page">
     <header>
-      <a href="index.html" class="logo">nuri.</a>
+      <a href="index.html" class="logo-wrap">
+        <img src="images/logo.png" alt="nuri." class="logo-img" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'">
+        <span id="logo-fallback" class="logo">nuri.</span>
+      </a>
       <nav>
         <a href="index.html#shop">shop</a>
         <a href="index.html#why">why nuri</a>
         <a href="index.html#how">how it works</a>
       </nav>
       <div class="nav-actions">
-        <a href="cart.html">cart (0)</a>
-        <a href="index.html#shop">shop now →</a>
+        <a href="cart.html" class="cart-link">cart (0)</a>
+        <a href="index.html#shop" class="desktop-only-link">shop now →</a>
         <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
       </div>
     </header>
@@ -77,9 +57,9 @@
           <li><span>delivery</span><strong>JHB same-day / next-day</strong></li>
         </ul>
 
-        <div style="margin: 16px 0;">
-          <label for="qty"><strong>Quantity:</strong></label><br>
-          <select id="qty" name="qty" style="padding:8px; margin-top:6px; width:100px;">
+        <div style="margin: 18px 0;">
+          <label for="qty" style="font-size:13px;"><strong>Quantity:</strong></label><br>
+          <select id="qty" name="qty" style="padding:10px 14px; margin-top:6px; width:110px; font-size:16px; font-family:inherit; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);">
             <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -88,19 +68,19 @@
         </div>
 
         <div class="button-row">
-          <a href="cart.html" class="button">add to cart — R999</a>
+          <a href="cart.html" class="button" id="add-to-cart">add to cart — R999</a>
           <a href="https://wa.me/27672140968?text=Hi%20Nuri!%20I%20want%20the%20Straight%2022%20for%20R999" class="button secondary">order on whatsapp</a>
         </div>
         <p class="note">Pay via EFT / Capitec Pay. We confirm on WhatsApp before delivery. No refunds on worn wigs.</p>
 
         <h3 style="margin-top:24px;">Reviews</h3>
         <p>No reviews yet - be the first to review this wig.</p>
-        <p style="font-size:13px; margin-top:8px;"><a href="#">Leave a review →</a></p>
+        <p style="font-size:13px; margin-top:8px;"><a href="#" style="text-decoration:underline;">Leave a review →</a></p>
 
-        <div style="margin-top:24px; border-top:1px solid #eee; padding-top:16px;">
+        <div style="margin-top:24px; border-top:1px solid var(--line); padding-top:16px;">
           <h3>Shipping Policy</h3>
           <p style="font-size:13px;">Orders processed in 1-3 business days. Delivery 7-14 business days nationwide. Tracking sent via WhatsApp / email. JHB same-day / next-day available.</p>
-          <h3 style="margin-top:12px;">Return Policy</h3>
+          <h3 style="margin-top:14px;">Return Policy</h3>
           <p style="font-size:13px;">Returns within 7 days. Wig must be unused, lace uncut, tags attached. Contact us within 48 hours if damaged / incorrect with photos.</p>
         </div>
       </div>
@@ -113,16 +93,19 @@
   </div>
 
   <div class="mobile-sticky">
-    <a href="cart.html" class="button">add to cart — R999</a>
+    <a href="cart.html" class="button" id="mobile-add-to-cart">add to cart — R999</a>
   </div>
 
   <!-- EMERIS MENU -->
   <div class="mega-menu" id="megaMenu">
     <div class="mega-top">
       <span class="mega-logo">nuri.</span>
-      <button class="mega-close" onclick="closeMenu()">×</button>
+      <button class="mega-close" onclick="closeMenu()" aria-label="Close menu">×</button>
     </div>
-    <div class="mega-search"><span>🔍</span><input type="text" placeholder="Search wigs..." onkeydown="if(event.key==='Enter'){closeMenu();window.location.href='index.html#shop'}"></div>
+    <div class="mega-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Search wigs..." onkeydown="if(event.key==='Enter'){closeMenu();window.location.href='index.html#shop'}">
+    </div>
     <ul class="mega-links">
       <li><a href="index.html" onclick="closeMenu()">Home <span>›</span></a></li>
       <li><a href="index.html#futura" onclick="closeMenu()">Futura <small>Heat-resistant premium fibre</small> <span>›</span></a></li>
@@ -144,8 +127,26 @@
   </div>
 
   <script>
-    function openMenu(){document.getElementById('megaMenu').classList.add('open')}
-    function closeMenu(){document.getElementById('megaMenu').classList.remove('open')}
+    function openMenu() {
+      document.getElementById('megaMenu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      document.getElementById('megaMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    const qtySelect = document.getElementById('qty');
+    function updateCartLinks() {
+      const qty = qtySelect.value;
+      const total = 999 * parseInt(qty, 10);
+      document.getElementById('add-to-cart').href = 'cart.html?qty=' + qty;
+      document.getElementById('add-to-cart').textContent = 'add to cart — R' + total.toLocaleString('en-ZA');
+      document.getElementById('mobile-add-to-cart').href = 'cart.html?qty=' + qty;
+      document.getElementById('mobile-add-to-cart').textContent = 'add to cart — R' + total.toLocaleString('en-ZA');
+      localStorage.setItem('nuri-cart-qty', qty);
+    }
+    qtySelect.addEventListener('change', updateCartLinks);
+    updateCartLinks();
     const stock = 3;
     const label = document.getElementById('stock-label');
     if (stock === 0) {
