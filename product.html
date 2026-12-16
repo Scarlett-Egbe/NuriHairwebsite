@@ -74,6 +74,9 @@
 
         <h3 id="reviews" style="margin-top:24px;">Reviews</h3>
         <p>No reviews yet - be the first to review this wig.</p>
+        <!-- Add approved review cards here manually; remove the empty-state message once reviews are added. -->
+        <div id="approved-reviews"></div>
+        <p style="font-size:13px;">Submitted reviews are added to the page after approval.</p>
         <p style="font-size:13px; margin-top:8px;"><a href="#review-form" style="text-decoration:underline;">Leave a review →</a></p>
         <form id="review-form" style="margin-top:12px;">
           <div class="field" style="margin-bottom:10px;">
@@ -81,8 +84,28 @@
             <input id="review-name" name="review-name" type="text" required style="width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit;">
           </div>
           <div class="field" style="margin-bottom:10px;">
+            <label for="review-rating">STAR RATING</label>
+            <select id="review-rating" name="review-rating" required style="width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit;">
+              <option value="">Choose a rating</option>
+              <option value="1">1 star</option>
+              <option value="2">2 stars</option>
+              <option value="3">3 stars</option>
+              <option value="4">4 stars</option>
+              <option value="5">5 stars</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="review-wig">WHICH WIG DID YOU BUY?</label>
+            <input id="review-wig" name="review-wig" type="text" required placeholder="e.g. Straight Luxury 22&quot;" style="width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit;">
+          </div>
+          <div class="field" style="margin-bottom:10px;">
             <label for="review-text">YOUR REVIEW</label>
             <textarea id="review-text" name="review-text" rows="4" required style="width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit;"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="review-photo">PHOTO (OPTIONAL)</label>
+            <input id="review-photo" name="review-photo" type="file" accept="image/*" style="width:100%; padding:10px 0; font:inherit;">
+            <p style="font-size:12px; margin-top:4px;">If you select a photo, attach it in WhatsApp after the message opens.</p>
           </div>
           <button type="submit" class="button">send review on whatsapp</button>
         </form>
@@ -173,8 +196,18 @@
     document.getElementById('review-form').addEventListener('submit', event => {
       event.preventDefault();
       const name = document.getElementById('review-name').value.trim();
+      const rating = document.getElementById('review-rating').value;
+      const wig = document.getElementById('review-wig').value.trim();
       const review = document.getElementById('review-text').value.trim();
-      const message = 'Hi Nuri! I would like to leave a review for the Straight Luxury 22" wig.\nName: ' + name + '\nReview: ' + review;
+      const photo = document.getElementById('review-photo').files[0];
+      const message = [
+        'Hi Nuri! I would like to submit a review for the website.',
+        'Name: ' + name,
+        'Star rating: ' + rating + '/5',
+        'Wig purchased: ' + wig,
+        'Review: ' + review,
+        photo ? 'Photo: ' + photo.name + ' (I will attach this in WhatsApp)' : 'Photo: None'
+      ].join('\n');
       window.location.href = 'https://wa.me/27672140968?text=' + encodeURIComponent(message);
     });
     const stock = 3;
