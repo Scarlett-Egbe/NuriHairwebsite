@@ -307,14 +307,7 @@
 
 <main class="page checkout-page">
   <h1 class="checkout-title">checkout</h1>
-  <form action="https://formsubmit.co/egbescarlettsch@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="New Order - nuri. Straight Luxury 22 inch">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://nurihair.co.za/thankyou.html">
-    <input type="hidden" name="Product" value="straight luxury 22 inch x 1">
-    <input type="hidden" name="Total" value="R999 + delivery">
-
+  <form id="checkout-form">
     <div class="checkout-form">
       <div class="field">
         <label for="full-name">FULL NAME <span class="req">*</span></label>
@@ -322,7 +315,7 @@
       </div>
 
       <div class="field">
-        <label for="whatsapp">WHATSAPP NUMBER <span class="req">*</span></label>
+        <label for="whatsapp">PHONE / WHATSAPP NUMBER <span class="req">*</span></label>
         <input id="whatsapp" type="tel" name="WhatsApp Number" placeholder="e.g. 071 234 5678" autocomplete="tel" required>
       </div>
 
@@ -332,13 +325,18 @@
       </div>
 
       <div class="field">
-        <label for="delivery-area">DELIVERY AREA <span class="req">*</span></label>
-        <select id="delivery-area" name="Delivery Area" required>
-          <option value="">Select delivery area</option>
-          <option value="Nationwide Delivery">Nationwide Delivery</option>
-          <option value="Johannesburg">Johannesburg</option>
-          <option value="Collection - Johannesburg">Collection - Johannesburg</option>
+        <label for="delivery-area">DELIVERY METHOD <span class="req">*</span></label>
+        <select id="delivery-area" name="Delivery Method" required>
+          <option value="">Select delivery method</option>
+          <option value="PAXI Pep-to-Pep (PEP Store to PEP Store) - Standard Bag" data-fee="59.95">PAXI Pep-to-Pep - Standard Bag (R59.95)</option>
+          <option value="PAXI Pep-to-Pep (PEP Store to PEP Store) - Faster Option" data-fee="109.95">PAXI Pep-to-Pep - Faster Option (R109.95)</option>
+          <option value="In-Person Delivery (Johannesburg)">In-person delivery (confirm on WhatsApp)</option>
         </select>
+      </div>
+
+      <div class="field full">
+        <label for="paxi-store">NEAREST PEP STORE FOR PAXI COLLECTION <span class="req" id="paxi-store-required" hidden>*</span></label>
+        <input id="paxi-store" type="text" name="Nearest PEP Store" placeholder="Enter your nearest PEP store" autocomplete="off">
       </div>
 
       <div class="field">
@@ -378,8 +376,26 @@
       </div>
 
       <div class="field full">
-        <label for="delivery-notes">DELIVERY NOTES (OPTIONAL)</label>
-        <textarea id="delivery-notes" name="Delivery Notes" rows="2" placeholder="e.g. Gate code, building name, leave with security"></textarea>
+        <label for="delivery-notes">DELIVERY INSTRUCTIONS / LANDMARK (OPTIONAL)</label>
+        <textarea id="delivery-notes" name="Delivery Instructions / Landmark" rows="2" placeholder="e.g. Gate code, building name, leave with security"></textarea>
+      </div>
+
+      <div class="field full">
+        <p style="font-size:13px; white-space:pre-line; line-height:1.55;">DELIVERY OPTIONS:
+1. PAXI Pep-to-Pep (PEP Store to PEP Store) - Standard Bag:
+   Fee: R59.95
+   Delivery Time: 7-9 business days
+   How it works: Collect at your nearest PEP store with your ID + PIN
+
+2. PAXI Pep-to-Pep (PEP Store to PEP Store) - Faster Option:
+   Fee: R109.95
+   Delivery Time: 3-5 business days
+
+3. In-Person Delivery (Johannesburg):
+   Fee: To be confirmed on WhatsApp
+   Delivery Time: To be confirmed on WhatsApp - confirm delivery day on WhatsApp after ordering
+   How it works: We arrange the day + meeting point on WhatsApp</p>
+        <p style="font-size:13px;">In-person delivery - Please confirm on WhatsApp after ordering</p>
       </div>
 
       <label class="gift-box">
@@ -390,20 +406,17 @@
       <div class="checkout-card">
         <h2>checkout</h2>
         <p class="sub">Pay after we confirm on WhatsApp. No payment on this site yet.</p>
+        <p class="sub">You will receive an email confirmation with your unique order number after payment.</p>
 
         <p class="payment-title">PAYMENT METHOD <span class="req">*</span></p>
 
         <label class="pay-option">
-          <input type="radio" name="Payment Method" value="Capitec Pay / EFT" checked required>
-          <span>Capitec Pay / EFT</span>
+          <input type="radio" name="Payment Method" value="Capitec Pay" checked required>
+          <span>Capitec Pay</span>
         </label>
         <label class="pay-option">
-          <input type="radio" name="Payment Method" value="Cash on Delivery - Nationwide (pay courier on delivery)">
-          <span>Cash on Delivery - Nationwide (pay courier on delivery)</span>
-        </label>
-        <label class="pay-option">
-          <input type="radio" name="Payment Method" value="PayJustNow / Payflex — pay in 3">
-          <span>PayJustNow / Payflex — pay in 3</span>
+          <input type="radio" name="Payment Method" value="EFT Bank Transfer">
+          <span>EFT Bank Transfer</span>
         </label>
 
         <div class="summary">
@@ -414,22 +427,22 @@
               <span id="cart-qty">1</span>
               <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
             </div>
-            <strong id="item-total">R999</strong>
+            <strong id="item-total">R999.00</strong>
           </div>
           <div class="summary-row">
-            <span id="delivery-label">delivery — Nationwide</span>
-            <span id="delivery-value">To be confirmed</span>
+            <span id="delivery-label">delivery</span>
+            <span id="delivery-value">Select a delivery method</span>
           </div>
           <div class="summary-row total">
             <span>total</span>
-            <span id="checkout-total">R999 + delivery</span>
+            <span id="checkout-total">R999.00 + delivery</span>
           </div>
         </div>
       </div>
     </div>
 
     <div class="sticky-btn">
-      <button type="submit">confirm on whatsapp — R999</button>
+      <button type="submit">confirm on whatsapp — R999.00</button>
     </div>
   </form>
 </main>
@@ -442,45 +455,48 @@
   quantity = Math.min(3, Math.max(1, quantity));
 
   const unitPrice = 999;
+  const checkoutForm = document.getElementById('checkout-form');
   const qtyLabel = document.getElementById('cart-qty');
   const itemTotal = document.getElementById('item-total');
   const checkoutTotal = document.getElementById('checkout-total');
   const deliveryArea = document.getElementById('delivery-area');
   const deliveryLabel = document.getElementById('delivery-label');
   const deliveryValue = document.getElementById('delivery-value');
+  const paxiStore = document.getElementById('paxi-store');
+  const paxiStoreRequired = document.getElementById('paxi-store-required');
 
   function updateCart() {
     const subtotal = unitPrice * quantity;
-    const formattedSubtotal = 'R' + subtotal.toLocaleString('en-ZA');
+    const formattedSubtotal = 'R' + subtotal.toFixed(2);
     qtyLabel.textContent = quantity;
     itemTotal.textContent = formattedSubtotal;
     localStorage.setItem('nuri-cart-qty', String(quantity));
 
-    const area = deliveryArea.value;
-    let finalTotalText = formattedSubtotal + ' + delivery';
+    const selectedOption = deliveryArea.options[deliveryArea.selectedIndex];
+    const method = deliveryArea.value;
+    const fee = selectedOption && selectedOption.dataset.fee ? Number(selectedOption.dataset.fee) : null;
+    const isPaxi = method.indexOf('PAXI') === 0;
+    paxiStore.required = isPaxi;
+    paxiStoreRequired.hidden = !isPaxi;
+    paxiStore.closest('.field').style.display = isPaxi ? '' : 'none';
 
-    if (area === 'Johannesburg') {
-      deliveryLabel.textContent = 'delivery — Johannesburg';
-      deliveryValue.textContent = 'Free';
-      finalTotalText = formattedSubtotal + ' (Free JHB delivery)';
-      checkoutTotal.textContent = formattedSubtotal;
-    } else if (area === 'Collection - Johannesburg') {
-      deliveryLabel.textContent = 'collection — Johannesburg';
-      deliveryValue.textContent = 'Free';
-      finalTotalText = formattedSubtotal + ' (Collection)';
-      checkoutTotal.textContent = formattedSubtotal;
-    } else if (area === 'Nationwide Delivery') {
-      deliveryLabel.textContent = 'delivery — Nationwide';
-      deliveryValue.textContent = 'To be confirmed';
-      checkoutTotal.textContent = finalTotalText;
+    if (method) {
+      deliveryLabel.textContent = selectedOption.textContent;
     } else {
       deliveryLabel.textContent = 'delivery';
-      deliveryValue.textContent = 'To be confirmed';
-      checkoutTotal.textContent = finalTotalText;
     }
 
-    document.querySelector('input[name="Product"]').value = 'straight luxury 22 inch x ' + quantity;
-    document.querySelector('input[name="Total"]').value = finalTotalText;
+    if (fee !== null) {
+      deliveryValue.textContent = 'R' + fee.toFixed(2);
+      checkoutTotal.textContent = 'R' + (subtotal + fee).toFixed(2);
+    } else if (method) {
+      deliveryValue.textContent = 'To be confirmed on WhatsApp';
+      checkoutTotal.textContent = formattedSubtotal + ' + delivery to be confirmed';
+    } else {
+      deliveryValue.textContent = 'Select a delivery method';
+      checkoutTotal.textContent = formattedSubtotal + ' + delivery';
+    }
+
     document.querySelector('.sticky-btn button').textContent = 'confirm on whatsapp — ' + formattedSubtotal;
   }
 
@@ -493,6 +509,38 @@
     updateCart();
   });
   deliveryArea.addEventListener('change', updateCart);
+  checkoutForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = new FormData(checkoutForm);
+    const method = deliveryArea.value;
+    const selectedOption = deliveryArea.options[deliveryArea.selectedIndex];
+    const fee = selectedOption.dataset.fee ? Number(selectedOption.dataset.fee) : null;
+    const subtotal = unitPrice * quantity;
+    const total = fee === null ? 'R' + subtotal.toFixed(2) + ' + delivery to be confirmed' : 'R' + (subtotal + fee).toFixed(2);
+    const address = [
+      fields.get('Street Address'),
+      fields.get('Suburb'),
+      fields.get('City / Town'),
+      fields.get('Province'),
+      fields.get('Postal Code')
+    ].filter(Boolean).join(', ');
+    const message = [
+      'Hi Nuri! I would like to place an order.',
+      'Product: Straight Luxury 22" x ' + quantity,
+      'Price: R' + subtotal.toFixed(2),
+      'Name: ' + fields.get('Full Name'),
+      'Phone / WhatsApp: ' + fields.get('WhatsApp Number'),
+      'Email: ' + fields.get('Email'),
+      'Address: ' + address,
+      'Delivery method: ' + method,
+      method.indexOf('PAXI') === 0 ? 'Nearest PEP Store: ' + fields.get('Nearest PEP Store') : '',
+      'Delivery instructions / landmark: ' + (fields.get('Delivery Instructions / Landmark') || 'None'),
+      'Payment method: ' + fields.get('Payment Method'),
+      'Delivery fee: ' + (fee === null ? 'To be confirmed on WhatsApp' : 'R' + fee.toFixed(2)),
+      'Total: ' + total
+    ].filter(Boolean).join('\n');
+    window.location.href = 'https://wa.me/27672140968?text=' + encodeURIComponent(message);
+  });
   updateCart();
 </script>
 
