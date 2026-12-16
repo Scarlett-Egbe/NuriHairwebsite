@@ -442,7 +442,7 @@
     </div>
 
     <div class="sticky-btn">
-      <button type="submit">confirm on whatsapp — R999.00</button>
+      <button type="submit">confirm on whatsapp — <span class="currency">R999.00</span></button>
     </div>
   </form>
 </main>
@@ -497,7 +497,7 @@
       checkoutTotal.textContent = formattedSubtotal + ' + delivery';
     }
 
-    document.querySelector('.sticky-btn button').textContent = 'confirm on whatsapp — ' + formattedSubtotal;
+    document.querySelector('.sticky-btn button .currency').textContent = formattedSubtotal;
   }
 
   document.getElementById('qty-minus').addEventListener('click', () => {

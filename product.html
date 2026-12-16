@@ -43,7 +43,7 @@
         <h1>straight luxury 22"</h1>
         <p>Transparent Lace Cap - Natural Hairline</p>
 
-        <h2 style="margin: 18px 0 0;">R999.00</h2>
+        <h2 style="margin: 18px 0 0; text-transform:none;">R999.00</h2>
         <p style="font-size:12px; margin-top:4px;">Delivery across South Africa via PAXI Pep-to-Pep</p>
 
         <ul class="spec-list">
@@ -67,7 +67,7 @@
         </div>
 
         <div class="button-row">
-          <a href="cart.html" class="button" id="add-to-cart">add to cart — R999.00</a>
+          <a href="cart.html" class="button" id="add-to-cart">add to cart — <span class="currency">R999.00</span></a>
           <a href="https://wa.me/27672140968?text=Hi%20Nuri!%20I%20want%20the%20Straight%20Luxury%2022%22%20wig%20for%20R999.00" class="button secondary">order on whatsapp</a>
         </div>
         <p class="note">Pay via EFT / Capitec Pay. We confirm on WhatsApp before delivery. No refunds on worn wigs.</p>
@@ -82,6 +82,10 @@
           <div class="field" style="margin-bottom:10px;">
             <label for="review-name">YOUR NAME</label>
             <input id="review-name" name="review-name" type="text" required style="width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit;">
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="review-order-number">ORDER NUMBER (FROM YOUR EMAIL CONFIRMATION)</label>
+            <input id="review-order-number" name="review-order-number" type="text" required style="width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit;">
           </div>
           <div class="field" style="margin-bottom:10px;">
             <label for="review-rating">STAR RATING</label>
@@ -109,6 +113,7 @@
           </div>
           <button type="submit" class="button">send review on whatsapp</button>
         </form>
+        <p style="font-size:13px; margin-top:8px;">Only verified buyers can leave a review. Please enter your order number from your confirmation email.</p>
 
         <div style="margin-top:24px; border-top:1px solid var(--line); padding-top:16px;">
           <h3>DELIVERY OPTIONS:</h3>
@@ -138,7 +143,7 @@
   </div>
 
   <div class="mobile-sticky">
-    <a href="cart.html" class="button" id="mobile-add-to-cart">add to cart — R999.00</a>
+    <a href="cart.html" class="button" id="mobile-add-to-cart">add to cart — <span class="currency">R999.00</span></a>
   </div>
 
   <!-- EMERIS MENU -->
@@ -186,9 +191,9 @@
       const total = 999 * parseInt(qty, 10);
       document.getElementById('add-to-cart').href = 'cart.html?qty=' + qty;
       const formattedTotal = 'R' + total.toFixed(2);
-      document.getElementById('add-to-cart').textContent = 'add to cart — ' + formattedTotal;
+      document.querySelector('#add-to-cart .currency').textContent = formattedTotal;
       document.getElementById('mobile-add-to-cart').href = 'cart.html?qty=' + qty;
-      document.getElementById('mobile-add-to-cart').textContent = 'add to cart — ' + formattedTotal;
+      document.querySelector('#mobile-add-to-cart .currency').textContent = formattedTotal;
       localStorage.setItem('nuri-cart-qty', qty);
     }
     qtySelect.addEventListener('change', updateCartLinks);
@@ -196,6 +201,7 @@
     document.getElementById('review-form').addEventListener('submit', event => {
       event.preventDefault();
       const name = document.getElementById('review-name').value.trim();
+      const orderNumber = document.getElementById('review-order-number').value.trim();
       const rating = document.getElementById('review-rating').value;
       const wig = document.getElementById('review-wig').value.trim();
       const review = document.getElementById('review-text').value.trim();
@@ -203,6 +209,7 @@
       const message = [
         'Hi Nuri! I would like to submit a review for the website.',
         'Name: ' + name,
+        'Order number: ' + orderNumber,
         'Star rating: ' + rating + '/5',
         'Wig purchased: ' + wig,
         'Review: ' + review,

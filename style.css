@@ -35,6 +35,10 @@ a {
   text-decoration: none;
 }
 
+.currency {
+  text-transform: none;
+}
+
 img {
   max-width: 100%;
   display: block;
