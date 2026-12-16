@@ -40,20 +40,20 @@
 
       <div class="product-info">
         <p class="eyebrow">best seller • <span id="stock-label">Only 3 left in stock</span></p>
-        <h1>straight luxury 22"</h1>
-        <p>Transparent Lace Cap - Natural Hairline</p>
+        <h1 id="product-name">straight luxury 22"</h1>
+        <p id="product-description">Transparent Lace Cap - Natural Hairline</p>
 
-        <h2 style="margin: 18px 0 0; text-transform:none;">R999.00</h2>
+        <h2 id="product-price" style="margin: 18px 0 0; text-transform:none;">R999.00</h2>
         <p style="font-size:12px; margin-top:4px;">Delivery across South Africa via PAXI Pep-to-Pep</p>
 
         <ul class="spec-list">
-          <li><span>length</span><strong>22 inches</strong></li>
-          <li><span>hair type</span><strong>Futura - heat resistant</strong></li>
-          <li><span>density</span><strong>180% — full</strong></li>
-          <li><span>cap</span><strong>Transparent Lace</strong></li>
-          <li><span>lace</span><strong>[Lace details coming soon - Transparent Lace]</strong></li>
-          <li><span>colour</span><strong>natural black 1B</strong></li>
-          <li><span>heat</span><strong>Safe up to 180°C</strong></li>
+          <li data-spec="length"><span>length</span><strong>22 inches</strong></li>
+          <li data-spec="hairType"><span>hair type</span><strong>Futura - heat resistant</strong></li>
+          <li data-spec="density"><span>density</span><strong>180% — full</strong></li>
+          <li data-spec="cap"><span>cap</span><strong>Transparent Lace</strong></li>
+          <li data-spec="lace"><span>lace</span><strong>[Lace details coming soon - Transparent Lace]</strong></li>
+          <li data-spec="colour"><span>colour</span><strong>natural black 1B</strong></li>
+          <li data-spec="heat"><span>heat</span><strong>Safe up to 180°C</strong></li>
         </ul>
 
         <div style="margin: 18px 0;">
@@ -63,12 +63,12 @@
             <option value="2">2</option>
             <option value="3">3</option>
           </select>
-          <p style="font-size:12px; margin-top:6px;" data-stock="3">Stock available: 3 units</p>
+          <p id="stock-available" style="font-size:12px; margin-top:6px;" data-stock="3">Stock available: 3 units</p>
         </div>
 
         <div class="button-row">
           <a href="cart.html" class="button" id="add-to-cart">add to cart — <span class="currency">R999.00</span></a>
-          <a href="https://wa.me/27672140968?text=Hi%20Nuri!%20I%20want%20the%20Straight%20Luxury%2022%22%20wig%20for%20R999.00" class="button secondary">order on whatsapp</a>
+          <a href="https://wa.me/27672140968?text=Hi%20Nuri!%20I%20want%20the%20Straight%20Luxury%2022%22%20wig%20for%20R999.00" class="button secondary" id="order-on-whatsapp">order on whatsapp</a>
         </div>
         <p class="note">Pay via EFT / Capitec Pay. We confirm on WhatsApp before delivery. No refunds on worn wigs.</p>
 
@@ -185,19 +185,209 @@
       document.getElementById('megaMenu').classList.remove('open');
       document.body.style.overflow = '';
     }
-    const qtySelect = document.getElementById('qty');
-    function updateCartLinks() {
-      const qty = qtySelect.value;
-      const total = 999 * parseInt(qty, 10);
-      document.getElementById('add-to-cart').href = 'cart.html?qty=' + qty;
-      const formattedTotal = 'R' + total.toFixed(2);
-      document.querySelector('#add-to-cart .currency').textContent = formattedTotal;
-      document.getElementById('mobile-add-to-cart').href = 'cart.html?qty=' + qty;
-      document.querySelector('#mobile-add-to-cart .currency').textContent = formattedTotal;
-      localStorage.setItem('nuri-cart-qty', qty);
+    const products = {
+      'straight-luxury-22': {
+        name: 'straight luxury 22"',
+        price: 999,
+        stock: 3,
+        description: 'Transparent Lace Cap - Natural Hairline',
+        specs: {
+          length: '22 inches',
+          hairType: 'Futura - heat resistant',
+          density: '180% — full',
+          cap: 'Transparent Lace',
+          lace: '[Lace details coming soon - Transparent Lace]',
+          colour: 'natural black 1B',
+          heat: 'Safe up to 180°C'
+        }
+      },
+      'futura-body-wave-26': {
+        name: 'body wave 26"',
+        price: 999,
+        stock: 5,
+        description: 'glueless • 180% density • futura',
+        specs: {
+          length: '26 inches',
+          hairType: 'Futura - heat resistant',
+          density: '180% — full',
+          cap: 'Glueless',
+          heat: 'Safe up to 180°C'
+        }
+      },
+      'synthetic-straight-20': {
+        name: 'synthetic straight 20"',
+        price: 599,
+        stock: 8,
+        description: 'glueless • synthetic',
+        specs: { length: '20 inches', hairType: 'Synthetic', cap: 'Glueless', heat: 'Do not use heat' }
+      },
+      'synthetic-body-wave-22': {
+        name: 'synthetic body wave 22"',
+        price: 599,
+        stock: 6,
+        description: 'glueless • synthetic',
+        specs: { length: '22 inches', hairType: 'Synthetic', cap: 'Glueless', heat: 'Do not use heat' }
+      },
+      'blend-straight-22': {
+        name: 'blend straight 22"',
+        price: 899,
+        stock: 4,
+        description: 'glueless • human hair blend',
+        specs: { length: '22 inches', hairType: 'Human Hair Blend', cap: 'Glueless' }
+      },
+      'blend-body-wave-24': {
+        name: 'blend body wave 24"',
+        price: 899,
+        stock: 2,
+        description: 'glueless • human hair blend',
+        specs: { length: '24 inches', hairType: 'Human Hair Blend', cap: 'Glueless' }
+      },
+      'futura-body-wave-24': {
+        name: 'body wave 24"',
+        price: 999,
+        stock: 5,
+        description: 'glueless • 180% density • futura',
+        specs: {
+          length: '24 inches',
+          hairType: 'Futura - heat resistant',
+          density: '180% — full',
+          cap: 'Glueless',
+          heat: 'Safe up to 180°C'
+        }
+      },
+      'deep-wave-26': { name: 'deep wave 26"', price: null, stock: 0, description: 'Coming soon', specs: {} },
+      'synthetic-more': { name: 'more coming', price: null, stock: 0, description: 'Coming soon', specs: {} },
+      'blend-more': { name: 'more coming', price: null, stock: 0, description: 'Coming soon', specs: {} }
+    };
+    const sku = new URLSearchParams(window.location.search).get('sku') || 'straight-luxury-22';
+    const product = products[sku] || products['straight-luxury-22'];
+    const quantitySelect = document.getElementById('qty');
+    const addToCartLink = document.getElementById('add-to-cart');
+    const cartKey = 'nuri-cart';
+
+    function readCart() {
+      const savedCart = localStorage.getItem(cartKey);
+      if (savedCart !== null) {
+        const cart = JSON.parse(savedCart);
+        if (!Array.isArray(cart)) {
+          throw new Error('Saved cart data is invalid.');
+        }
+        return cart;
+      }
+
+      const oldQuantity = parseInt(localStorage.getItem('nuri-cart-qty') || '0', 10);
+      if (oldQuantity > 0) {
+        return [{
+          id: 'straight-luxury-22',
+          name: 'straight luxury 22"',
+          price: 999,
+          stock: 3,
+          quantity: Math.min(3, oldQuantity)
+        }];
+      }
+      return [];
     }
-    qtySelect.addEventListener('change', updateCartLinks);
-    updateCartLinks();
+
+    function saveCart(cart) {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      localStorage.removeItem('nuri-cart-qty');
+    }
+
+    function updateProduct() {
+      const cart = readCart();
+      const existing = cart.find(item => item.id === sku);
+      const quantityInCart = existing ? existing.quantity : 0;
+      const available = Math.max(0, product.stock - quantityInCart);
+
+      document.getElementById('product-name').textContent = product.name;
+      document.getElementById('product-description').textContent = product.description;
+      document.getElementById('product-price').textContent = product.price === null
+        ? 'coming soon'
+        : 'R' + product.price.toFixed(2);
+      document.title = product.name + (product.price === null ? '' : ' R' + product.price.toFixed(2)) + ' — Nuri Hair Johannesburg';
+
+      document.querySelectorAll('.spec-list [data-spec]').forEach(row => {
+        const value = product.specs[row.dataset.spec];
+        row.style.display = value ? '' : 'none';
+        if (value) {
+          row.querySelector('strong').textContent = value;
+        }
+      });
+
+      const stockLabel = document.getElementById('stock-label');
+      stockLabel.textContent = product.stock === 0
+        ? 'Sold Out'
+        : 'Only ' + product.stock + ' left in stock';
+      const stockAvailable = document.getElementById('stock-available');
+      stockAvailable.textContent = 'Stock available: ' + available + ' units';
+      stockAvailable.dataset.stock = String(product.stock);
+
+      quantitySelect.replaceChildren();
+      for (let quantity = 1; quantity <= available; quantity += 1) {
+        const option = document.createElement('option');
+        option.value = String(quantity);
+        option.textContent = String(quantity);
+        quantitySelect.appendChild(option);
+      }
+      quantitySelect.disabled = available === 0;
+      addToCartLink.setAttribute('aria-disabled', available === 0 ? 'true' : 'false');
+      addToCartLink.innerHTML = available === 0
+        ? 'sold out'
+        : 'add to cart — <span class="currency">R' + product.price.toFixed(2) + '</span>';
+
+      const orderLink = document.getElementById('order-on-whatsapp');
+      orderLink.hidden = product.price === null;
+      if (product.price !== null) {
+        const message = 'Hi Nuri! I want the ' + product.name + ' wig for R' + product.price.toFixed(2);
+        orderLink.href = 'https://wa.me/27672140968?text=' + encodeURIComponent(message);
+      }
+
+      document.getElementById('mobile-add-to-cart').innerHTML = available === 0
+        ? 'sold out'
+        : 'add to cart — <span class="currency">R' + product.price.toFixed(2) + '</span>';
+      document.getElementById('mobile-add-to-cart').setAttribute('aria-disabled', available === 0 ? 'true' : 'false');
+    }
+
+    addToCartLink.addEventListener('click', event => {
+      event.preventDefault();
+      const quantity = parseInt(quantitySelect.value, 10);
+      if (!quantity || product.price === null) {
+        return;
+      }
+
+      const cart = readCart();
+      const existing = cart.find(item => item.id === sku);
+      const quantityInCart = existing ? existing.quantity : 0;
+      if (quantityInCart + quantity > product.stock) {
+        window.alert('Only ' + product.stock + ' of this wig are available.');
+        return;
+      }
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        cart.push({
+          id: sku,
+          name: product.name,
+          price: product.price,
+          stock: product.stock,
+          quantity: quantity
+        });
+      }
+      saveCart(cart);
+      window.location.href = 'cart.html';
+    });
+
+    document.getElementById('mobile-add-to-cart').addEventListener('click', event => {
+      event.preventDefault();
+      addToCartLink.click();
+    });
+
+    quantitySelect.addEventListener('change', () => {
+      const formattedTotal = 'R' + (product.price * parseInt(quantitySelect.value, 10)).toFixed(2);
+      document.querySelector('#add-to-cart .currency').textContent = formattedTotal;
+      document.querySelector('#mobile-add-to-cart .currency').textContent = formattedTotal;
+    });
+    updateProduct();
     document.getElementById('review-form').addEventListener('submit', event => {
       event.preventDefault();
       const name = document.getElementById('review-name').value.trim();
@@ -217,15 +407,6 @@
       ].join('\n');
       window.location.href = 'https://wa.me/27672140968?text=' + encodeURIComponent(message);
     });
-    const stock = 3;
-    const label = document.getElementById('stock-label');
-    if (stock === 0) {
-      label.textContent = 'Sold Out';
-    } else if (stock <= 3) {
-      label.textContent = 'Only ' + stock + ' left in stock';
-    } else {
-      label.textContent = stock + ' in stock';
-    }
   </script>
 
 </body>

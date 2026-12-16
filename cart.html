@@ -420,15 +420,9 @@
         </label>
 
         <div class="summary">
-          <div class="summary-row">
-            <span class="summary-item-name">straight luxury 22"</span>
-            <div class="qty-control" aria-label="Quantity">
-              <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
-              <span id="cart-qty">1</span>
-              <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
-            </div>
-            <strong id="item-total">R999.00</strong>
-          </div>
+          <a href="index.html#shop" class="button secondary" style="margin-top:12px;">add other items</a>
+          <div id="cart-items"></div>
+          <p id="empty-cart-message" hidden>Your cart is empty. Choose “add other items” to browse the wigs.</p>
           <div class="summary-row">
             <span id="delivery-label">delivery</span>
             <span id="delivery-value">Select a delivery method</span>
@@ -442,22 +436,16 @@
     </div>
 
     <div class="sticky-btn">
-      <button type="submit">confirm on whatsapp — <span class="currency">R999.00</span></button>
+      <button type="submit" disabled>confirm on whatsapp — <span class="currency">R0.00</span></button>
     </div>
   </form>
 </main>
 
 <script>
-  const params = new URLSearchParams(window.location.search);
-  const storedQty = parseInt(localStorage.getItem('nuri-cart-qty') || '1', 10);
-  const urlQty = parseInt(params.get('qty') || '0', 10);
-  let quantity = urlQty > 0 ? urlQty : (Number.isFinite(storedQty) ? storedQty : 1);
-  quantity = Math.min(3, Math.max(1, quantity));
-
-  const unitPrice = 999;
+  const cartKey = 'nuri-cart';
+  const cartItems = document.getElementById('cart-items');
+  const checkoutButton = document.querySelector('.sticky-btn button');
   const checkoutForm = document.getElementById('checkout-form');
-  const qtyLabel = document.getElementById('cart-qty');
-  const itemTotal = document.getElementById('item-total');
   const checkoutTotal = document.getElementById('checkout-total');
   const deliveryArea = document.getElementById('delivery-area');
   const deliveryLabel = document.getElementById('delivery-label');
@@ -465,12 +453,39 @@
   const paxiStore = document.getElementById('paxi-store');
   const paxiStoreRequired = document.getElementById('paxi-store-required');
 
+  function readCart() {
+    const savedCart = localStorage.getItem(cartKey);
+    if (savedCart !== null) {
+      const parsedCart = JSON.parse(savedCart);
+      if (!Array.isArray(parsedCart)) {
+        throw new Error('Saved cart data is invalid.');
+      }
+      return parsedCart;
+    }
+
+    const oldQuantity = parseInt(localStorage.getItem('nuri-cart-qty') || '0', 10);
+    if (oldQuantity > 0) {
+      return [{
+        id: 'straight-luxury-22',
+        name: 'straight luxury 22"',
+        price: 999,
+        stock: 3,
+        quantity: Math.min(3, oldQuantity)
+      }];
+    }
+    return [];
+  }
+
+  function saveCart() {
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+    localStorage.removeItem('nuri-cart-qty');
+  }
+
+  let cart = readCart();
+
   function updateCart() {
-    const subtotal = unitPrice * quantity;
+    const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
     const formattedSubtotal = 'R' + subtotal.toFixed(2);
-    qtyLabel.textContent = quantity;
-    itemTotal.textContent = formattedSubtotal;
-    localStorage.setItem('nuri-cart-qty', String(quantity));
 
     const selectedOption = deliveryArea.options[deliveryArea.selectedIndex];
     const method = deliveryArea.value;
@@ -497,25 +512,98 @@
       checkoutTotal.textContent = formattedSubtotal + ' + delivery';
     }
 
-    document.querySelector('.sticky-btn button .currency').textContent = formattedSubtotal;
+    checkoutButton.querySelector('.currency').textContent = formattedSubtotal;
+    checkoutButton.disabled = cart.length === 0;
   }
 
-  document.getElementById('qty-minus').addEventListener('click', () => {
-    quantity = Math.max(1, quantity - 1);
+  function renderCart() {
+    cartItems.replaceChildren();
+    cart.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'summary-row';
+      row.dataset.itemId = item.id;
+
+      const name = document.createElement('span');
+      name.className = 'summary-item-name';
+      name.textContent = item.name;
+
+      const quantityControl = document.createElement('div');
+      quantityControl.className = 'qty-control';
+      quantityControl.setAttribute('aria-label', item.name + ' quantity');
+
+      const decrease = document.createElement('button');
+      decrease.type = 'button';
+      decrease.dataset.action = 'decrease';
+      decrease.setAttribute('aria-label', 'Decrease ' + item.name + ' quantity');
+      decrease.textContent = '−';
+      decrease.disabled = item.quantity <= 1;
+
+      const quantity = document.createElement('span');
+      quantity.textContent = String(item.quantity);
+
+      const increase = document.createElement('button');
+      increase.type = 'button';
+      increase.dataset.action = 'increase';
+      increase.setAttribute('aria-label', 'Increase ' + item.name + ' quantity');
+      increase.textContent = '+';
+      increase.disabled = item.quantity >= item.stock;
+
+      quantityControl.append(decrease, quantity, increase);
+
+      const lineTotal = document.createElement('strong');
+      lineTotal.textContent = 'R' + (item.price * item.quantity).toFixed(2);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove';
+      remove.dataset.action = 'remove';
+      remove.textContent = 'remove';
+
+      row.append(name, quantityControl, lineTotal, remove);
+      cartItems.appendChild(row);
+    });
+
+    document.getElementById('empty-cart-message').hidden = cart.length > 0;
     updateCart();
+  }
+
+  cartItems.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) {
+      return;
+    }
+    const row = button.closest('[data-item-id]');
+    const item = cart.find(cartItem => cartItem.id === row.dataset.itemId);
+    if (!item) {
+      return;
+    }
+
+    if (button.dataset.action === 'remove') {
+      cart = cart.filter(cartItem => cartItem.id !== item.id);
+    } else if (button.dataset.action === 'decrease' && item.quantity > 1) {
+      item.quantity -= 1;
+    } else if (button.dataset.action === 'increase' && item.quantity < item.stock) {
+      item.quantity += 1;
+    } else {
+      return;
+    }
+    saveCart();
+    renderCart();
   });
-  document.getElementById('qty-plus').addEventListener('click', () => {
-    quantity = Math.min(3, quantity + 1);
-    updateCart();
-  });
+
   deliveryArea.addEventListener('change', updateCart);
   checkoutForm.addEventListener('submit', event => {
     event.preventDefault();
+    if (cart.length === 0) {
+      window.alert('Add at least one item to your cart before checking out.');
+      return;
+    }
+
     const fields = new FormData(checkoutForm);
     const method = deliveryArea.value;
     const selectedOption = deliveryArea.options[deliveryArea.selectedIndex];
     const fee = selectedOption.dataset.fee ? Number(selectedOption.dataset.fee) : null;
-    const subtotal = unitPrice * quantity;
+    const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
     const total = fee === null ? 'R' + subtotal.toFixed(2) + ' + delivery to be confirmed' : 'R' + (subtotal + fee).toFixed(2);
     const address = [
       fields.get('Street Address'),
@@ -526,8 +614,9 @@
     ].filter(Boolean).join(', ');
     const message = [
       'Hi Nuri! I would like to place an order.',
-      'Product: Straight Luxury 22" x ' + quantity,
-      'Price: R' + subtotal.toFixed(2),
+      'Items:',
+      ...cart.map(item => '- ' + item.name + ' x ' + item.quantity + ' — R' + (item.price * item.quantity).toFixed(2)),
+      'Subtotal: R' + subtotal.toFixed(2),
       'Name: ' + fields.get('Full Name'),
       'Phone / WhatsApp: ' + fields.get('WhatsApp Number'),
       'Email: ' + fields.get('Email'),
@@ -541,7 +630,8 @@
     ].filter(Boolean).join('\n');
     window.location.href = 'https://wa.me/27672140968?text=' + encodeURIComponent(message);
   });
-  updateCart();
+
+  renderCart();
 </script>
 
 </body>
