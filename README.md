@@ -75,5 +75,5 @@ This is the project I am most proud of because it is my business and I built eve
 <img width="739" height="1600" alt="WhatsApp Image 2026-12-21 at 22 12 01 (3)" src="https://github.com/user-attachments/assets/8523e603-ca18-4756-80e9-514d6ad2a39a" />
 
 
-Built by Scarlett Egbe
-Founder of Nuri Hair
+## Built by Scarlett Egbe
+## Founder of Nuri Hair
