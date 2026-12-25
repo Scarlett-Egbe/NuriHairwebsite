@@ -239,7 +239,7 @@
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    text-transform: lowercase;
+    text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
     border-radius: 999px;
@@ -310,16 +310,21 @@
   <form id="checkout-form">
     <div class="checkout-form">
       <div class="field">
-        <label for="full-name">FULL NAME <span class="req">*</span></label>
-        <input id="full-name" type="text" name="Full Name" placeholder="e.g. Thandi Mokoena" autocomplete="name" required>
+        <label for="first-name">FIRST NAME <span class="req">*</span></label>
+        <input id="first-name" type="text" name="First Name" autocomplete="given-name" required>
       </div>
 
       <div class="field">
-        <label for="whatsapp">PHONE / WHATSAPP NUMBER <span class="req">*</span></label>
-        <input id="whatsapp" type="tel" name="WhatsApp Number" placeholder="e.g. 071 234 5678" autocomplete="tel" required>
+        <label for="last-name">SECOND NAME / LAST NAME <span class="req">*</span></label>
+        <input id="last-name" type="text" name="Last Name" autocomplete="family-name" required>
       </div>
 
-      <div class="field full">
+      <div class="field">
+        <label for="whatsapp">PHONE NUMBER <span class="req">*</span></label>
+        <input id="whatsapp" type="tel" name="Phone Number" placeholder="e.g. 071 234 5678" autocomplete="tel" required>
+      </div>
+
+      <div class="field">
         <label for="email">EMAIL ADDRESS <span class="req">*</span></label>
         <input id="email" type="email" name="Email" placeholder="e.g. thandi@email.com" autocomplete="email" required>
       </div>
@@ -405,19 +410,8 @@
 
       <div class="checkout-card">
         <h2>checkout</h2>
-        <p class="sub">Pay after we confirm on WhatsApp. No payment on this site yet.</p>
-        <p class="sub">You will receive an email confirmation with your unique order number after payment.</p>
-
-        <p class="payment-title">PAYMENT METHOD <span class="req">*</span></p>
-
-        <label class="pay-option">
-          <input type="radio" name="Payment Method" value="Capitec Pay" checked required>
-          <span>Capitec Pay</span>
-        </label>
-        <label class="pay-option">
-          <input type="radio" name="Payment Method" value="EFT Bank Transfer">
-          <span>EFT Bank Transfer</span>
-        </label>
+        <p class="sub">Your order is sent directly to Nuri on WhatsApp. No card payment is taken on this site.</p>
+        <p class="sub">Nuri will confirm your order with you on WhatsApp.</p>
 
         <div class="summary">
           <a href="index.html#futura" class="button secondary" style="margin-top:12px;">add other items</a>
@@ -436,7 +430,7 @@
     </div>
 
     <div class="sticky-btn">
-      <button type="submit" disabled>confirm on whatsapp — <span class="currency">R0.00</span></button>
+      <button type="submit" disabled>PROCEED TO WHATSAPP</button>
     </div>
   </form>
 </main>
@@ -512,7 +506,6 @@
       checkoutTotal.textContent = formattedSubtotal + ' + delivery';
     }
 
-    checkoutButton.querySelector('.currency').textContent = formattedSubtotal;
     checkoutButton.disabled = cart.length === 0;
   }
 
@@ -600,34 +593,19 @@
     }
 
     const fields = new FormData(checkoutForm);
-    const method = deliveryArea.value;
-    const selectedOption = deliveryArea.options[deliveryArea.selectedIndex];
-    const fee = selectedOption.dataset.fee ? Number(selectedOption.dataset.fee) : null;
-    const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
-    const total = fee === null ? 'R' + subtotal.toFixed(2) + ' + delivery to be confirmed' : 'R' + (subtotal + fee).toFixed(2);
-    const address = [
-      fields.get('Street Address'),
-      fields.get('Suburb'),
-      fields.get('City / Town'),
-      fields.get('Province'),
-      fields.get('Postal Code')
-    ].filter(Boolean).join(', ');
-    const message = [
-      'Hi Nuri! I would like to place an order.',
-      'Items:',
-      ...cart.map(item => '- ' + item.name + ' x ' + item.quantity + ' — R' + (item.price * item.quantity).toFixed(2)),
-      'Subtotal: R' + subtotal.toFixed(2),
-      'Name: ' + fields.get('Full Name'),
-      'Phone / WhatsApp: ' + fields.get('WhatsApp Number'),
-      'Email: ' + fields.get('Email'),
-      'Address: ' + address,
-      'Delivery method: ' + method,
-      method.indexOf('PAXI') === 0 ? 'Nearest PEP Store: ' + fields.get('Nearest PEP Store') : '',
-      'Delivery instructions / landmark: ' + (fields.get('Delivery Instructions / Landmark') || 'None'),
-      'Payment method: ' + fields.get('Payment Method'),
-      'Delivery fee: ' + (fee === null ? 'To be confirmed on WhatsApp' : 'R' + fee.toFixed(2)),
-      'Total: ' + total
-    ].filter(Boolean).join('\n');
+    let orderNumber = 0;
+    const orderLines = cart.flatMap(item => Array.from({ length: item.quantity }, () => {
+      orderNumber += 1;
+      const productName = item.name.replace(/\b[a-z]/g, letter => letter.toUpperCase());
+      return orderNumber + '. ' + productName + ' - R' + item.price.toFixed(2);
+    }));
+    const orderList = orderLines.length === 1
+      ? orderLines[0].replace(/^\d+\.\s/, '')
+      : '\n' + orderLines.join('\n');
+    const message = 'Hi, I just checked on the website, can I order the ' + orderList +
+      '? My name is ' + fields.get('First Name') + ' ' + fields.get('Last Name') +
+      ', my number is ' + fields.get('Phone Number') +
+      ', my email is ' + fields.get('Email') + '.';
     window.location.href = 'https://wa.me/27672140968?text=' + encodeURIComponent(message);
   });
 

@@ -337,6 +337,16 @@ nav {
   margin-top: 2px;
 }
 
+.product-card .product-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.product-card .product-meta h3 {
+  text-transform: uppercase;
+}
+
 .launch {
   font-size: 12px;
   font-weight: 600;
@@ -549,6 +559,18 @@ footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.product-gallery .product-photo {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 1.08 / 1;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.product-gallery .placeholder {
+  display: none;
 }
 
 .product-gallery .placeholder:first-child {
